@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: local-service-reliability-platform
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: AUTO_SEED_DEMO_DATA
+        value: "true"
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        value: sqlite:///./local_service_platform.db

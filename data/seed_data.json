@@ -1,0 +1,344 @@
+{
+  "zones": [
+    {"city": "Austin", "zone": "Downtown", "latitude": 30.2672, "longitude": -97.7431},
+    {"city": "Austin", "zone": "South Congress", "latitude": 30.2489, "longitude": -97.7501},
+    {"city": "Austin", "zone": "East Riverside", "latitude": 30.2372, "longitude": -97.7215},
+    {"city": "Austin", "zone": "North Tech Corridor", "latitude": 30.4015, "longitude": -97.7253},
+    {"city": "Austin", "zone": "Westlake", "latitude": 30.2968, "longitude": -97.8077},
+    {"city": "Austin", "zone": "Cedar Park", "latitude": 30.5052, "longitude": -97.8203},
+    {"city": "Austin", "zone": "Round Rock", "latitude": 30.5083, "longitude": -97.6789}
+  ],
+  "demo_password": "DemoUser123!",
+  "users": [
+    {
+      "email": "admin@reliableserve.local",
+      "full_name": "Platform Trust Admin",
+      "role": "admin",
+      "city": "Austin",
+      "zone": "Downtown",
+      "latitude": 30.2672,
+      "longitude": -97.7431
+    },
+    {
+      "email": "customer@reliableserve.local",
+      "full_name": "Jordan Rivera",
+      "role": "customer",
+      "city": "Austin",
+      "zone": "South Congress",
+      "latitude": 30.2489,
+      "longitude": -97.7501
+    },
+    {
+      "email": "customer2@reliableserve.local",
+      "full_name": "Priya Nair",
+      "role": "customer",
+      "city": "Austin",
+      "zone": "North Tech Corridor",
+      "latitude": 30.4015,
+      "longitude": -97.7253
+    },
+    {
+      "email": "provider@reliableserve.local",
+      "full_name": "Marcus Vance",
+      "role": "provider",
+      "city": "Austin",
+      "zone": "Downtown",
+      "latitude": 30.2685,
+      "longitude": -97.7402
+    },
+    {
+      "email": "elena.spark@reliableserve.local",
+      "full_name": "Elena Rostova",
+      "role": "provider",
+      "city": "Austin",
+      "zone": "North Tech Corridor",
+      "latitude": 30.3980,
+      "longitude": -97.7210
+    },
+    {
+      "email": "carlos.pipe@reliableserve.local",
+      "full_name": "Carlos Mendez",
+      "role": "provider",
+      "city": "Austin",
+      "zone": "East Riverside",
+      "latitude": 30.2390,
+      "longitude": -97.7190
+    },
+    {
+      "email": "hana.flow@reliableserve.local",
+      "full_name": "Hana Takahashi",
+      "role": "provider",
+      "city": "Austin",
+      "zone": "Westlake",
+      "latitude": 30.2950,
+      "longitude": -97.8040
+    },
+    {
+      "email": "devon.wrench@reliableserve.local",
+      "full_name": "Devon Brooks",
+      "role": "provider",
+      "city": "Austin",
+      "zone": "South Congress",
+      "latitude": 30.2512,
+      "longitude": -97.7485
+    },
+    {
+      "email": "samira.auto@reliableserve.local",
+      "full_name": "Samira Haddad",
+      "role": "provider",
+      "city": "Austin",
+      "zone": "Round Rock",
+      "latitude": 30.5060,
+      "longitude": -97.6810
+    },
+    {
+      "email": "noah.climate@reliableserve.local",
+      "full_name": "Noah Lindqvist",
+      "role": "provider",
+      "city": "Austin",
+      "zone": "Cedar Park",
+      "latitude": 30.5030,
+      "longitude": -97.8180
+    },
+    {
+      "email": "liam.appliance@reliableserve.local",
+      "full_name": "Liam O'Connor",
+      "role": "provider",
+      "city": "Austin",
+      "zone": "East Riverside",
+      "latitude": 30.2355,
+      "longitude": -97.7240
+    }
+  ],
+  "providers": [
+    {
+      "user_email": "provider@reliableserve.local",
+      "business_name": "Vance Master Electrical",
+      "category": "electrician",
+      "skills": ["Panel Upgrades", "EV Charger Install", "Circuit Diagnostics", "GFCI & Grounding"],
+      "bio": "Licensed master electrician specializing in residential panel retrofits, load calculations, and NEC-compliant EV charging.",
+      "years_experience": 11,
+      "base_callout_fee": 75.0,
+      "hourly_rate": 115.0,
+      "verified": true,
+      "verification_status": "verified",
+      "license_number": "TX-ME-48291",
+      "verification_notes": "State master license & $2M liability certificate verified."
+    },
+    {
+      "user_email": "elena.spark@reliableserve.local",
+      "business_name": "NorthGrid Electric & Solar",
+      "category": "electrician",
+      "skills": ["Smart Breaker Panels", "Surge Protection", "Rewiring", "Lighting Retrofits"],
+      "bio": "Commercial and residential troubleshooting expert focused on clean documentation and upfront flat-scope quotes.",
+      "years_experience": 8,
+      "base_callout_fee": 65.0,
+      "hourly_rate": 105.0,
+      "verified": true,
+      "verification_status": "verified",
+      "license_number": "TX-JE-77410",
+      "verification_notes": "Active journeyman credential & background check cleared."
+    },
+    {
+      "user_email": "carlos.pipe@reliableserve.local",
+      "business_name": "ClearLine Plumbing & Drain",
+      "category": "plumber",
+      "skills": ["Leak Detection", "Tankless Water Heaters", "Hydro-Jetting", "Copper & PEX Repipe"],
+      "bio": "Zero-surprise residential plumbing with thermal leak imaging and itemized parts billing.",
+      "years_experience": 14,
+      "base_callout_fee": 70.0,
+      "hourly_rate": 110.0,
+      "verified": true,
+      "verification_status": "verified",
+      "license_number": "TX-MP-31904",
+      "verification_notes": "Master plumber license verified with state board."
+    },
+    {
+      "user_email": "hana.flow@reliableserve.local",
+      "business_name": "Westlake Precision Plumbing",
+      "category": "plumber",
+      "skills": ["Emergency Pipe Burst", "Backflow Testing", "Sewer Camera Inspection", "Fixture Install"],
+      "bio": "Fast emergency shutoff & diagnostic specialist serving Westlake and central metro neighborhoods.",
+      "years_experience": 6,
+      "base_callout_fee": 80.0,
+      "hourly_rate": 120.0,
+      "verified": false,
+      "verification_status": "pending",
+      "license_number": "TX-JP-90412",
+      "verification_notes": "Awaiting admin review of updated insurance binder."
+    },
+    {
+      "user_email": "devon.wrench@reliableserve.local",
+      "business_name": "SoCo Mobile Auto Mechanics",
+      "category": "mechanic",
+      "skills": ["OBD-II Diagnostics", "Brake & Rotor Service", "Alternator & Starter", "Pre-Purchase Inspection"],
+      "bio": "ASE Master Certified mobile mechanic bringing shop-grade diagnostics and brake service to your driveway.",
+      "years_experience": 10,
+      "base_callout_fee": 60.0,
+      "hourly_rate": 95.0,
+      "verified": true,
+      "verification_status": "verified",
+      "license_number": "ASE-MST-66201",
+      "verification_notes": "ASE Master Technician & mobile commercial policy verified."
+    },
+    {
+      "user_email": "samira.auto@reliableserve.local",
+      "business_name": "Apex Roadside & Drivetrain",
+      "category": "mechanic",
+      "skills": ["Battery & Charging", "Suspension Repair", "Cooling System", "Timing Diagnostics"],
+      "bio": "Honest mechanical diagnostics with photo proof of worn parts before any replacement is approved.",
+      "years_experience": 7,
+      "base_callout_fee": 55.0,
+      "hourly_rate": 90.0,
+      "verified": false,
+      "verification_status": "pending",
+      "license_number": "ASE-A1-A8-5519",
+      "verification_notes": "Submitted ASE credentials; awaiting admin verification."
+    },
+    {
+      "user_email": "noah.climate@reliableserve.local",
+      "business_name": "HillCountry Climate & HVAC",
+      "category": "hvac",
+      "skills": ["AC Compressor Diagnostics", "Heat Pump Service", "Duct Sealing", "Thermostat Calibration"],
+      "bio": "EPA 608 Universal certified HVAC technician focused on refrigerant efficiency and transparent flat diagnostics.",
+      "years_experience": 12,
+      "base_callout_fee": 85.0,
+      "hourly_rate": 125.0,
+      "verified": true,
+      "verification_status": "verified",
+      "license_number": "TX-TACLA-51822",
+      "verification_notes": "TACLA contractor license & EPA 608 verified."
+    },
+    {
+      "user_email": "liam.appliance@reliableserve.local",
+      "business_name": "Metro Appliance Recovery",
+      "category": "appliance",
+      "skills": ["Washer/Dryer Repair", "Refrigerator Sealed System", "Dishwasher Pumps", "Induction Ranges"],
+      "bio": "Factory-trained appliance technician stocking common OEM sensors, igniters, and drain pumps.",
+      "years_experience": 5,
+      "base_callout_fee": 55.0,
+      "hourly_rate": 85.0,
+      "verified": false,
+      "verification_status": "pending",
+      "license_number": "EPA-608-29104",
+      "verification_notes": "Pending initial trust & safety verification."
+    }
+  ],
+  "bookings": [
+    {
+      "ref": "bk-1",
+      "customer_email": "customer@reliableserve.local",
+      "provider_email": "provider@reliableserve.local",
+      "service_category": "electrician",
+      "scope_tier": "complex",
+      "urgency": "scheduled",
+      "estimated_hours": 4.0,
+      "materials_estimate": 140.0,
+      "quoted_price": 675.0,
+      "final_price": 670.0,
+      "address_zone": "South Congress",
+      "customer_latitude": 30.2489,
+      "customer_longitude": -97.7501,
+      "issue_summary": "Install 240V NEMA 14-50 EV charger circuit in garage with dedicated 50A breaker.",
+      "status": "completed",
+      "review": {
+        "rating": 5,
+        "on_time": true,
+        "price_matched_quote": true,
+        "comment": "Arrived 5 minutes early, clean conduit routing, final invoice was $5 under quote."
+      }
+    },
+    {
+      "ref": "bk-2",
+      "customer_email": "customer2@reliableserve.local",
+      "provider_email": "provider@reliableserve.local",
+      "service_category": "electrician",
+      "scope_tier": "standard",
+      "urgency": "same_day",
+      "estimated_hours": 2.0,
+      "materials_estimate": 45.0,
+      "quoted_price": 421.25,
+      "final_price": 420.0,
+      "address_zone": "North Tech Corridor",
+      "customer_latitude": 30.4015,
+      "customer_longitude": -97.7253,
+      "issue_summary": "Intermittent breaker trip on kitchen GFCI circuit.",
+      "status": "completed",
+      "review": {
+        "rating": 5,
+        "on_time": true,
+        "price_matched_quote": true,
+        "comment": "Found a loose neutral in under 40 minutes and tested all outlets."
+      }
+    },
+    {
+      "ref": "bk-3",
+      "customer_email": "customer@reliableserve.local",
+      "provider_email": "carlos.pipe@reliableserve.local",
+      "service_category": "plumber",
+      "scope_tier": "standard",
+      "urgency": "emergency",
+      "estimated_hours": 2.0,
+      "materials_estimate": 65.0,
+      "quoted_price": 529.0,
+      "final_price": 690.0,
+      "address_zone": "South Congress",
+      "customer_latitude": 30.2489,
+      "customer_longitude": -97.7501,
+      "issue_summary": "Under-sink shutoff valve weeping and slow main kitchen drain.",
+      "status": "completed",
+      "review": {
+        "rating": 3,
+        "on_time": true,
+        "price_matched_quote": false,
+        "comment": "Work was solid, but an extra $161 drain-snaking fee was added without prior approval."
+      },
+      "dispute": {
+        "reason": "overcharge",
+        "description": "Quoted $529 including standard 2h labor and parts; billed $690 on completion without signed change order.",
+        "claimed_overcharge": 161.0,
+        "status": "open"
+      }
+    },
+    {
+      "ref": "bk-4",
+      "customer_email": "customer2@reliableserve.local",
+      "provider_email": "devon.wrench@reliableserve.local",
+      "service_category": "mechanic",
+      "scope_tier": "standard",
+      "urgency": "scheduled",
+      "estimated_hours": 2.0,
+      "materials_estimate": 120.0,
+      "quoted_price": 385.0,
+      "final_price": 385.0,
+      "address_zone": "North Tech Corridor",
+      "customer_latitude": 30.4015,
+      "customer_longitude": -97.7253,
+      "issue_summary": "Front brake pads and rotors replacement on 2021 hatchback.",
+      "status": "completed",
+      "review": {
+        "rating": 5,
+        "on_time": true,
+        "price_matched_quote": true,
+        "comment": "Showed old rotor thickness with micrometer and matched the exact quote."
+      }
+    },
+    {
+      "ref": "bk-5",
+      "customer_email": "customer@reliableserve.local",
+      "provider_email": "elena.spark@reliableserve.local",
+      "service_category": "electrician",
+      "scope_tier": "diagnostic",
+      "urgency": "same_day",
+      "estimated_hours": 1.0,
+      "materials_estimate": 0.0,
+      "quoted_price": 212.5,
+      "final_price": null,
+      "address_zone": "South Congress",
+      "customer_latitude": 30.2489,
+      "customer_longitude": -97.7501,
+      "issue_summary": "Whole-home surge protector assessment and panel thermal scan.",
+      "status": "requested"
+    }
+  ]
+}

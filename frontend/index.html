@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReliableServe — Local Service Reliability Platform</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">RS</div>
+        <div>
+          <div class="brand-title">ReliableServe</div>
+          <div class="brand-sub">Verified Local Trades &amp; Price Accountability</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Primary Navigation">
+        <button class="nav-btn active" data-tab="discover">Discover Providers</button>
+        <button class="nav-btn" data-tab="estimator">Price Estimator</button>
+        <button class="nav-btn" data-tab="tracker">Bookings &amp; Disputes</button>
+        <button class="nav-btn" data-tab="admin">Admin Panel</button>
+      </nav>
+
+      <div class="auth-bar" id="authBar">
+        <div class="demo-quick" id="demoQuickLogin">
+          <span class="muted-label">Demo:</span>
+          <button class="btn btn-xs btn-outline" data-demo-email="customer@reliableserve.local">Customer</button>
+          <button class="btn btn-xs btn-outline" data-demo-email="provider@reliableserve.local">Provider</button>
+          <button class="btn btn-xs btn-outline" data-demo-email="admin@reliableserve.local">Admin</button>
+        </div>
+        <button class="btn btn-sm btn-primary" id="openAuthModalBtn">Sign In / Register</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Hero Strip -->
+    <section class="hero-strip">
+      <div>
+        <h1>Find Verified Local Electricians, Plumbers &amp; Mechanics</h1>
+        <p>
+          Haversine proximity ranking, transparent dynamic price breakdowns, milestone-locked bookings,
+          verified-only reviews, and admin-enforced dispute accountability.
+        </p>
+      </div>
+      <div class="hero-badges">
+        <span class="pill pill-verified">License-Checked Pros</span>
+        <span class="pill pill-info">Upfront Cost Ranges</span>
+        <span class="pill pill-neutral">Dispute Escrow Logic</span>
+      </div>
+    </section>
+
+    <!-- TAB 1: PROVIDER DISCOVERY -->
+    <section id="tab-discover" class="tab-panel active">
+      <div class="card filter-card">
+        <div class="category-chips" id="categoryChips">
+          <button class="chip active" data-category="">All Trades</button>
+          <button class="chip" data-category="electrician">Electrician</button>
+          <button class="chip" data-category="plumber">Plumber</button>
+          <button class="chip" data-category="mechanic">Mechanic</button>
+          <button class="chip" data-category="hvac">HVAC</button>
+          <button class="chip" data-category="appliance">Appliance</button>
+        </div>
+
+        <form id="searchForm" class="filter-grid">
+          <label class="field">
+            <span>Search Skills / Name</span>
+            <input type="text" id="filterQuery" placeholder="e.g. EV charger, leak, brakes" />
+          </label>
+          <label class="field">
+            <span>Your Zone (Distance Origin)</span>
+            <select id="filterZone"></select>
+          </label>
+          <label class="field">
+            <span>Sort By</span>
+            <select id="filterSort">
+              <option value="distance">Closest Distance (Haversine)</option>
+              <option value="reliability">Highest Reliability Score</option>
+              <option value="rating">Highest Weighted Rating</option>
+              <option value="price">Lowest Callout Fee</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Max Callout ($)</span>
+            <input type="number" id="filterMaxCallout" min="10" max="500" placeholder="Any" />
+          </label>
+          <label class="field checkbox-field">
+            <input type="checkbox" id="filterVerifiedOnly" />
+            <span>Verified Pros Only</span>
+          </label>
+          <div class="filter-actions">
+            <button type="submit" class="btn btn-primary">Search</button>
+            <button type="button" class="btn btn-outline" id="resetFiltersBtn">Reset</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="results-meta">
+        <span id="providerCountLabel">Loading providers...</span>
+      </div>
+      <div id="providerGrid" class="provider-grid"></div>
+    </section>
+
+    <!-- TAB 2: PRICE ESTIMATOR -->
+    <section id="tab-estimator" class="tab-panel">
+      <div class="two-col-grid">
+        <div class="card">
+          <h2>Dynamic Price Estimator</h2>
+          <p class="subtext">
+            Transparent pricing: <code>Base Callout + (Hours × Rate) × Urgency + Travel (&gt;10km) + Materials</code>.
+          </p>
+          <form id="estimatorForm" class="stack-form">
+            <label class="field">
+              <span>Select Specific Provider (Optional)</span>
+              <select id="estProviderId">
+                <option value="">Use Category Baseline Rates</option>
+              </select>
+            </label>
+            <div class="row-2">
+              <label class="field">
+                <span>Service Category</span>
+                <select id="estCategory">
+                  <option value="electrician">Electrician</option>
+                  <option value="plumber">Plumber</option>
+                  <option value="mechanic">Mechanic</option>
+                  <option value="hvac">HVAC</option>
+                  <option value="appliance">Appliance</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Customer Zone</span>
+                <select id="estZone"></select>
+              </label>
+            </div>
+            <div class="row-2">
+              <label class="field">
+                <span>Job Scope Tier</span>
+                <select id="estScope">
+                  <option value="diagnostic">Diagnostic (1.0h default)</option>
+                  <option value="standard" selected>Standard Repair (2.0h)</option>
+                  <option value="complex">Complex Install (4.0h)</option>
+                  <option value="major">Major Overhaul (7.0h)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Urgency Tier</span>
+                <select id="estUrgency">
+                  <option value="scheduled">Scheduled (1.0x)</option>
+                  <option value="same_day">Same-Day (1.25x)</option>
+                  <option value="emergency">Emergency (1.60x)</option>
+                </select>
+              </label>
+            </div>
+            <div class="row-2">
+              <label class="field">
+                <span>Estimated Hours (Optional Override)</span>
+                <input type="number" id="estHours" step="0.5" min="0.5" max="40" placeholder="Auto by scope" />
+              </label>
+              <label class="field">
+                <span>Materials / Parts Estimate ($)</span>
+                <input type="number" id="estMaterials" step="5" min="0" value="40" />
+              </label>
+            </div>
+            <button type="submit" class="btn btn-primary">Calculate Transparent Quote</button>
+          </form>
+        </div>
+
+        <div class="card estimate-output" id="estimateResultCard">
+          <h2>Itemized Price Breakdown</h2>
+          <div id="estimateResultBody" class="empty-state">
+            Run an estimate to preview callout fee, labor, urgency multiplier, travel surcharge, and protected quote range.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: BOOKINGS & DISPUTES TRACKER -->
+    <section id="tab-tracker" class="tab-panel">
+      <div id="trackerAuthGate" class="card empty-state hidden">
+        <h3>Sign in to manage bookings, verified reviews, and disputes</h3>
+        <p>Use one of the quick demo accounts or register your own customer/provider account.</p>
+        <div class="inline-actions">
+          <button class="btn btn-primary" data-demo-email="customer@reliableserve.local">Demo Customer</button>
+          <button class="btn btn-outline" data-demo-email="provider@reliableserve.local">Demo Provider</button>
+          <button class="btn btn-outline" data-demo-email="admin@reliableserve.local">Demo Admin</button>
+        </div>
+      </div>
+
+      <div id="trackerContent" class="hidden">
+        <!-- Provider Profile Editor (visible only to provider role) -->
+        <div id="providerProfileSection" class="card hidden">
+          <div class="section-header">
+            <div>
+              <h2>My Provider Profile &amp; Verification Status</h2>
+              <p class="subtext">Update your skills, rates, and license. Verified badges are strictly granted by platform admins.</p>
+            </div>
+            <span id="myProviderBadge" class="pill pill-neutral">Not Configured</span>
+          </div>
+          <form id="providerProfileForm" class="filter-grid">
+            <label class="field">
+              <span>Business Name</span>
+              <input type="text" id="profBusinessName" required />
+            </label>
+            <label class="field">
+              <span>Category</span>
+              <select id="profCategory">
+                <option value="electrician">Electrician</option>
+                <option value="plumber">Plumber</option>
+                <option value="mechanic">Mechanic</option>
+                <option value="hvac">HVAC</option>
+                <option value="appliance">Appliance</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Zone</span>
+              <select id="profZone"></select>
+            </label>
+            <label class="field">
+              <span>License Number</span>
+              <input type="text" id="profLicense" required />
+            </label>
+            <label class="field">
+              <span>Base Callout ($)</span>
+              <input type="number" id="profCallout" step="1" min="10" required />
+            </label>
+            <label class="field">
+              <span>Hourly Rate ($)</span>
+              <input type="number" id="profHourly" step="1" min="10" required />
+            </label>
+            <label class="field">
+              <span>Years Experience</span>
+              <input type="number" id="profYears" min="0" max="60" value="5" />
+            </label>
+            <label class="field">
+              <span>Skills (comma separated)</span>
+              <input type="text" id="profSkills" placeholder="Panel Upgrades, EV Charger, Diagnostics" />
+            </label>
+            <label class="field field-span-2">
+              <span>Bio</span>
+              <input type="text" id="profBio" placeholder="Short summary of credentials &amp; service commitment" />
+            </label>
+            <div class="filter-actions">
+              <button type="submit" class="btn btn-primary">Save Profile</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="card">
+            <div class="section-header">
+              <h2>Service Bookings</h2>
+              <button class="btn btn-xs btn-outline" id="refreshTrackerBtn">Refresh</button>
+            </div>
+            <div id="bookingsList" class="stack-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="section-header">
+              <h2>Dispute &amp; Accountability Log</h2>
+            </div>
+            <div id="disputesList" class="stack-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ADMIN VERIFICATION & DISPUTE RESOLUTION -->
+    <section id="tab-admin" class="tab-panel">
+      <div id="adminAuthGate" class="card empty-state hidden">
+        <h3>Administrator Role Required</h3>
+        <p>Sign in as an administrator to verify trade licenses and resolve customer-provider disputes.</p>
+        <button class="btn btn-primary" data-demo-email="admin@reliableserve.local">Sign In as Demo Admin</button>
+      </div>
+
+      <div id="adminContent" class="hidden">
+        <div class="kpi-grid" id="adminKpiGrid"></div>
+
+        <div class="card">
+          <div class="section-header">
+            <h2>Provider Credential Verification Queue</h2>
+            <select id="adminProvFilter" class="compact-select">
+              <option value="">All Providers</option>
+              <option value="pending" selected>Pending Verification</option>
+              <option value="verified">Verified</option>
+              <option value="rejected">Rejected</option>
+            </select>
+          </div>
+          <div id="adminProvidersList" class="stack-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-header">
+            <h2>Dispute Resolution Center</h2>
+          </div>
+          <div id="adminDisputesList" class="stack-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODALS -->
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 id="modalTitle">Modal</h3>
+        <button class="icon-btn" id="closeModalBtn" aria-label="Close">&times;</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
